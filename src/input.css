@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+
+  --color-bg-black: #08070c;
+  --color-bg-purple-deep: #1a0b2e;
+  --color-bg-purple-mid: #2d1250;
+  --color-glow-purple: #7c3aed;
+  --color-glow-violet: #a855f7;
+
+
+  --animate-drift-1: drift1 18s ease-in-out infinite;
+  --animate-drift-2: drift2 22s ease-in-out infinite;
+  --animate-pulse-slow: pulseSlow 9s ease-in-out infinite;
+  --animate-float-slow: float 6s ease-in-out infinite;
+
+  @keyframes drift1 {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(40px, 30px); }
+  }
+  @keyframes drift2 {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-30px, -40px); }
+  }
+  @keyframes pulseSlow {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.4; }
+    50% { transform: translate(-50%, -50%) scale(1.15); opacity: 0.6; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-14px); }
+  }
+}

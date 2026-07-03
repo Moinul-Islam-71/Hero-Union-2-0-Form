@@ -1,0 +1,43 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #111;
+            /* image_cfce01.jpg এর মতো ডার্ক ব্যাকগ্রাউন্ড এবং হ্যান্ড ইমেজের ফিল দিতে linear-gradient ব্যবহার করা হয়েছে */
+            background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.85)), 
+                        url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .main_container {
+            display: flex;
+            justify-content:center;
+            
+        }
+        
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+            
+            .form-container {
+                justify-self: center;
+                padding: 30px 20px;
+            }
+
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+        }

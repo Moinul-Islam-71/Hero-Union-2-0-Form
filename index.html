@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full w-full overflow-x-hidden">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programming Hero - Hero Union 2.0 Reimagination</title>
+    <link rel="stylesheet" href="dist/output.css">
+</head>
+
+<body class="min-h-screen w-full overflow-x-hidden bg-bg-black font-sans antialiased text-[#f4f0fb]">
+
+    <!-- BACKGROUND LAYER — z-index: 0 -->
+    <div id="background-container"
+        class="fixed inset-0 z-0 overflow-hidden isolate bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,rgba(124,58,237,0.35),transparent_60%)]">
+
+        <!-- Soft ambient glow blobs -->
+        <div
+            class="glow glow-1 absolute rounded-full blur-[90px] opacity-[0.55] pointer-events-none w-[clamp(260px,40vw,620px)] h-[clamp(260px,40vw,620px)] top-[-10%] left-[-8%] bg-[radial-gradient(circle,#7c3aed,transparent_70%)] animate-drift-1 motion-reduce:animate-none">
+        </div>
+        <div
+            class="glow glow-2 absolute rounded-full blur-[90px] opacity-[0.55] pointer-events-none w-[clamp(220px,34vw,520px)] h-[clamp(220px,34vw,520px)] bottom-[-12%] right-[-6%] bg-[radial-gradient(circle,#a855f7,transparent_70%)] animate-drift-2 motion-reduce:animate-none">
+        </div>
+        <div
+            class="glow glow-3 absolute rounded-full blur-[90px] pointer-events-none w-[clamp(180px,26vw,400px)] h-[clamp(180px,26vw,400px)] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(circle,#4c1d95,transparent_70%)] opacity-40 animate-pulse-slow motion-reduce:animate-none">
+        </div>
+
+        <!-- Faint dot-grid texture overlay -->
+        <div
+            class="grid-overlay absolute inset-0 pointer-events-none bg-[radial-gradient(rgba(255,255,255,0.06)_1px,transparent_1px)] bg-size-[26px_26px]">
+        </div>
+
+        <!-- Center "canvas" area -->
+        <div
+            class="center-field absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_50%_40%_at_50%_50%,rgba(168,85,247,0.10),transparent_70%)]">
+        </div>
+
+        <!-- CORNER ICONS (Responsive via arbitrary clamp values) -->
+        <div
+            class="corner-icon absolute z-10 filter drop-shadow-[0_0_18px_rgba(124,58,237,0.45)] opacity-92 animate-float-slow motion-reduce:animate-none w-[clamp(36px,12vw,110px)] sm:w-[clamp(48px,7vw,110px)] h-[clamp(36px,12vw,110px)] sm:h-[clamp(48px,7vw,110px)] top-[clamp(10px,4vw,56px)] left-[clamp(10px,4vw,56px)]">
+            <img class="w-[200%] h-[200%] block max-w-none" src="images/html.svg" alt="HTML5 icon">
+        </div>
+        <div
+            class="corner-icon absolute z-10 filter drop-shadow-[0_0_18px_rgba(124,58,237,0.45)] opacity-92 animate-float-slow motion-reduce:animate-none w-[clamp(36px,12vw,110px)] sm:w-[clamp(48px,7vw,110px)] h-[clamp(36px,12vw,110px)] sm:h-[clamp(48px,7vw,110px)] top-[clamp(10px,4vw,56px)] right-[clamp(10px,4vw,56px)] [animation-delay:1.5s]">
+            <img class="w-[200%] h-[200%] block max-w-none" src="images/js.svg" alt="JavaScript icon">
+        </div>
+        <div
+            class="corner-icon absolute z-10 filter drop-shadow-[0_0_18px_rgba(124,58,237,0.45)] opacity-92 animate-float-slow motion-reduce:animate-none w-[clamp(36px,12vw,110px)] sm:w-[clamp(48px,7vw,110px)] h-[clamp(36px,12vw,110px)] sm:h-[clamp(48px,7vw,110px)] bottom-[clamp(10px,4vw,56px)] left-[clamp(10px,4vw,56px)] [animation-delay:3s]">
+            <img class="w-[200%] h-[200%] block max-w-none" src="images/react.svg" alt="React icon">
+        </div>
+        <div
+            class="corner-icon absolute z-10 filter drop-shadow-[0_0_18px_rgba(124,58,237,0.45)] opacity-92 animate-float-slow motion-reduce:animate-none w-[clamp(36px,12vw,110px)] sm:w-[clamp(48px,7vw,110px)] h-[clamp(36px,12vw,110px)] sm:h-[clamp(48px,7vw,110px)] bottom-[clamp(10px,4vw,56px)] right-[clamp(10px,4vw,56px)] [animation-delay:4.5s]">
+            <img class="w-[200%] h-[200%] block max-w-none" src="images/tailwind.svg" alt="Tailwind CSS icon">
+        </div>
+    </div>
+
+
+    <div
+        class="content-layer relative z-10 min-h-screen flex flex-col md:flex-row items-center justify-center text-center md:text-left p-6 gap-12 max-w-6xl mx-auto pointer-events-auto">
+
+        <!-- Left Column: Hero Content -->
+        <div class="hero-section flex-1 flex flex-col items-center md:items-start">
+            <img id="hero-union-2-0-img" class="w-[85%] mb-4" src="images/hero-lockup.png" alt="Hero Lockup">
+            <h2 class="text-2xl md:text-4xl font-bold mb-2">Successful Placement Story Information.</h2>
+            <p class="text-gray-400">Share your journey with us and inspire the next generation of heroes.</p>
+        </div>
+
+        <!-- Right Column: Styled Form -->
+
+        <div
+            class="form-container relative flex-1 w-full max-w-md bg-white/5 backdrop-blur-md p-8 rounded-2xl border border-white/10 shadow-xl flex flex-col items-center gap-4">
+            <div class="form-title text-xl font-semibold mb-2 text-center md:text-left text-glow-violet">Submit Your
+                Story</div>
+
+            <!-- STEP 1 CONTAINER -->
+            <div id="step_1" class="flex flex-col gap-4 mb-12 w-full">
+                <!-- Name -->
+                <div class="flex flex-col gap-1.5 text-left">
+                    <label for="name" class="text-sm font-medium text-gray-300">Full Name</label>
+                    <input type="text" id="name"
+                        class="w-full bg-black/40 border border-white/20 rounded-lg px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:border-purple-500 transition-all"
+                        placeholder="Course enrolled name" required>
+                </div>
+
+                <!-- Email -->
+                <div class="flex flex-col gap-1.5 text-left">
+                    <label for="email" class="text-sm font-medium text-gray-300">Email</label>
+                    <input type="email" id="email"
+                        class="w-full bg-black/40 border border-white/20 rounded-lg px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:border-purple-500 transition-all"
+                        placeholder="Course enrolled email" required>
+                </div>
+
+                <!-- Phone 1 -->
+                <div class="flex flex-col gap-1.5 text-left">
+                    <label for="phone1" class="text-sm font-medium text-gray-300">Phone no.</label>
+                    <input type="tel" id="phone1"
+                        class="w-full bg-black/40 border border-white/20 rounded-lg px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:border-purple-500 transition-all"
+                        placeholder="Course enrolled phone no." required>
+                </div>
+
+                <!-- Phone 2 -->
+                <div class="flex flex-col gap-1.5 text-left">
+                    <label for="phone2" class="text-sm font-medium text-gray-300">Alternative Phone no.</label>
+                    <input type="tel" id="phone2"
+                        class="w-full bg-black/40 border border-white/20 rounded-lg px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:border-purple-500 transition-all"
+                        placeholder="Course enrolled phone no." required>
+                </div>
+            </div> <!-- Only ONE closing div here for step_1 -->
+
+            <!-- STEP 2 CONTAINER (Hidden by default until 'Next' is clicked) -->
+            <div id="step_2" class="hidden flex-col gap-4 mb-12 w-full">
+                <!-- Company Name -->
+                <div class="flex flex-col gap-1.5 text-left">
+                    <label for="company-name" class="text-sm font-medium text-gray-300">
+                        Which company did you get a job at? <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text" id="company-name"
+                        class="w-full bg-black/40 border border-white/20 rounded-lg px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:border-purple-500 transition-all"
+                        placeholder="Company Name" required>
+                </div>
+
+                <!-- Company Website Link -->
+                <div class="flex flex-col gap-1.5 text-left">
+                    <label for="company-link" class="text-sm font-medium text-gray-300">
+                        Company website link (If there is no website, provide a Facebook or LinkedIn link) <span
+                            class="text-red-500">*</span>
+                    </label>
+                    <input type="url" id="company-link"
+                        class="w-full bg-black/40 border border-white/20 rounded-lg px-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:border-purple-500 transition-all"
+                        placeholder="Company Website" required>
+                </div>
+
+                <!-- Company Location -->
+                <div class="flex flex-col gap-2.5 text-left">
+                    <label class="text-sm font-medium text-gray-300">
+                        Company location (Writing city name and country name is enough, Example: Dhaka, Bangladesh)
+                        <span class="text-red-500">*</span>
+                    </label>
+
+                    <div class="flex flex-col gap-2 max-h-48 overflow-y-auto pr-2 custom-scrollbar">
+                        <label
+                            class="flex items-center gap-3 cursor-pointer text-gray-300 hover:text-white transition-colors">
+                            <input type="radio" name="location" value="Dhaka, Bangladesh"
+                                class="w-4 h-4 accent-purple-600">
+                            <span>Dhaka, Bangladesh</span>
+                        </label>
+                        <label
+                            class="flex items-center gap-3 cursor-pointer text-gray-300 hover:text-white transition-colors">
+                            <input type="radio" name="location" value="Chittagong, Bangladesh"
+                                class="w-4 h-4 accent-purple-600">
+                            <span>Chittagong, Bangladesh</span>
+                        </label>
+                        <label
+                            class="flex items-center gap-3 cursor-pointer text-gray-300 hover:text-white transition-colors">
+                            <input type="radio" name="location" value="Sylhet, Bangladesh"
+                                class="w-4 h-4 accent-purple-600">
+                            <span>Sylhet, Bangladesh</span>
+                        </label>
+                        <label
+                            class="flex items-center gap-3 cursor-pointer text-gray-300 hover:text-white transition-colors">
+                            <input type="radio" name="location" value="Rajshahi, Bangladesh"
+                                class="w-4 h-4 accent-purple-600">
+                            <span>Rajshahi, Bangladesh</span>
+                        </label>
+                        <label
+                            class="flex items-center gap-3 cursor-pointer text-gray-300 hover:text-white transition-colors">
+                            <input type="radio" name="location" value="Barisal, Bangladesh"
+                                class="w-4 h-4 accent-purple-600">
+                            <span>Barisal, Bangladesh</span>
+                        </label>
+                        <label
+                            class="flex items-center gap-3 cursor-pointer text-gray-300 hover:text-white transition-colors">
+                            <input type="radio" name="location" value="Khulna, Bangladesh"
+                                class="w-4 h-4 accent-purple-600">
+                            <span>Khulna, Bangladesh</span>
+                        </label>
+                        <label
+                            class="flex items-center gap-3 cursor-pointer text-gray-300 hover:text-white transition-colors">
+                            <input type="radio" name="location" value="New York, USA" class="w-4 h-4 accent-purple-600">
+                            <span>New York, USA</span>
+                        </label>
+                        <label
+                            class="flex items-center gap-3 cursor-pointer text-gray-300 hover:text-white transition-colors">
+                            <input type="radio" name="location" value="Other" class="w-4 h-4 accent-purple-600">
+                            <span class="whitespace-nowrap">Other:</span>
+                            <input type="text"
+                                class="w-full bg-transparent border-b border-white/20 focus:border-purple-500 focus:outline-none text-white px-1 py-0.5"
+                                placeholder="Type here">
+                        </label>
+                    </div>
+                </div>
+            </div> <!-- Closes step_2 -->
+
+            <div id="step_3" class="hidden flex-col gap-4 mb-12 w-full">
+
+                <!-- 1. Workplace Type (Radio Options) -->
+                <div class="flex flex-col gap-2 text-left">
+                    <label class="text-sm font-medium text-gray-300">
+                        Workplace Type <span class="text-red-500">*</span>
+                    </label>
+                    <div class="flex flex-col gap-2">
+                        <label
+                            class="flex items-center gap-3 cursor-pointer text-gray-300 hover:text-white transition-colors">
+                            <input type="radio" name="workplace_type" value="Remote" class="w-4 h-4 accent-purple-600"
+                                required>
+                            <span>Remote</span>
+                        </label>
+                        <label
+                            class="flex items-center gap-3 cursor-pointer text-gray-300 hover:text-white transition-colors">
+                            <input type="radio" name="workplace_type" value="On-Site" class="w-4 h-4 accent-purple-600">
+                            <span>On-Site</span>
+                        </label>
+                        <label
+                            class="flex items-center gap-3 cursor-pointer text-gray-300 hover:text-white transition-colors">
+                            <input type="radio" name="workplace_type" value="Hybrid" class="w-4 h-4 accent-purple-600">
+                            <span>Hybrid</span>
+                        </label>
+                        <label
+                            class="flex items-center gap-3 cursor-pointer text-gray-300 hover:text-white transition-colors">
+                            <input type="radio" name="workplace_type" value="Other" class="w-4 h-4 accent-purple-600">
+                            <span class="whitespace-nowrap">Other:</span>
+                            <input type="text"
+                                class="w-full bg-transparent border-b border-white/20 focus:border-purple-500 focus:outline-none text-white px-1 py-0.5"
+                                placeholder="Type here">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 2. Job Type (Dropdown Selection) -->
+                <div class="flex flex-col gap-1.5 text-left">
+                    <label for="job-type" class="text-sm font-medium text-gray-300">
+                        Job Type <span class="text-red-500">*</span>
+                    </label>
+                    <div class="relative">
+                        <select id="job-type"
+                            class="w-full bg-black/40 border border-white/20 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-purple-500 transition-all appearance-none cursor-pointer"
+                            required>
+                            <option value="" disabled selected class="bg-[#1a0b2e] text-gray-500">Choose</option>
+                            <option value="Full-time" class="bg-[#1a0b2e] text-white">Full-time</option>
+                            <option value="Part-time" class="bg-[#1a0b2e] text-white">Part-time</option>
+                            <option value="Internship" class="bg-[#1a0b2e] text-white">Internship</option>
+                            <option value="Contractual" class="bg-[#1a0b2e] text-white">Contractual</option>
+                        </select>
+                        <!-- Custom chevron arrow icon inside selection container -->
+                        <div
+                            class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-400">
+                            <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                                <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Job Title (Radio Options with Scrollbar) -->
+                <div class="flex flex-col gap-2.5 text-left">
+                    <label class="text-sm font-medium text-gray-300">
+                        Job Title <span class="text-xs text-gray-400 font-normal">(If 'Other', please write your current
+                            designation)</span> <span class="text-red-500">*</span>
+                    </label>
+
+                    <!-- Scrollable titles container -->
+                    <div class="flex flex-col gap-2 max-h-48 overflow-y-auto pr-2 custom-scrollbar">
+                        <label
+                            class="flex items-center gap-3 cursor-pointer text-gray-300 hover:text-white transition-colors">
+                            <input type="radio" name="job_title" value="Front End Developer"
+                                class="w-4 h-4 accent-purple-600" required>
+                            <span>Front End Developer</span>
+                        </label>
+                        <label
+                            class="flex items-center gap-3 cursor-pointer text-gray-300 hover:text-white transition-colors">
+                            <input type="radio" name="job_title" value="Back End Developer"
+                                class="w-4 h-4 accent-purple-600">
+                            <span>Back End Developer</span>
+                        </label>
+                        <label
+                            class="flex items-center gap-3 cursor-pointer text-gray-300 hover:text-white transition-colors">
+                            <input type="radio" name="job_title" value="Full Stack Developer"
+                                class="w-4 h-4 accent-purple-600">
+                            <span>Full Stack Developer</span>
+                        </label>
+                        <label
+                            class="flex items-center gap-3 cursor-pointer text-gray-300 hover:text-white transition-colors">
+                            <input type="radio" name="job_title" value="MERN Stack Developer"
+                                class="w-4 h-4 accent-purple-600">
+                            <span>MERN Stack Developer</span>
+                        </label>
+                        <label
+                            class="flex items-center gap-3 cursor-pointer text-gray-300 hover:text-white transition-colors">
+                            <input type="radio" name="job_title" value="Software Engineer"
+                                class="w-4 h-4 accent-purple-600">
+                            <span>Software Engineer</span>
+                        </label>
+                        <label
+                            class="flex items-center gap-3 cursor-pointer text-gray-300 hover:text-white transition-colors">
+                            <input type="radio" name="job_title" value="Jr. Full Stack Developer"
+                                class="w-4 h-4 accent-purple-600">
+                            <span>Jr. Full Stack Developer</span>
+                        </label>
+                        <label
+                            class="flex items-center gap-3 cursor-pointer text-gray-300 hover:text-white transition-colors">
+                            <input type="radio" name="job_title" value="React.js Developer"
+                                class="w-4 h-4 accent-purple-600">
+                            <span>React.js Developer</span>
+                        </label>
+                        <label
+                            class="flex items-center gap-3 cursor-pointer text-gray-300 hover:text-white transition-colors">
+                            <input type="radio" name="job_title" value="JavaScript Engineer"
+                                class="w-4 h-4 accent-purple-600">
+                            <span>JavaScript Engineer</span>
+                        </label>
+                        <label
+                            class="flex items-center gap-3 cursor-pointer text-gray-300 hover:text-white transition-colors">
+                            <input type="radio" name="job_title" value="Other" class="w-4 h-4 accent-purple-600">
+                            <span class="whitespace-nowrap">Other:</span>
+                            <input type="text"
+                                class="w-full bg-transparent border-b border-white/20 focus:border-purple-500 focus:outline-none text-white px-1 py-0.5"
+                                placeholder="Type here">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 4. Joining Date Picker -->
+                <div class="flex flex-col gap-1.5 text-left">
+                    <label for="joining-date" class="text-sm font-medium text-gray-300">
+                        Your Joining Date <span class="text-xs text-gray-400 font-normal">(Example: 1 January,
+                            2026)</span> <span class="text-red-500">*</span>
+                    </label>
+                    <div class="flex flex-col gap-1">
+                        <span class="text-xs text-gray-500">Date</span>
+                        <input type="date" id="joining-date"
+                            class="w-full max-w-50 bg-black/40 border border-white/20 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-purple-500 transition-all scheme-dark cursor-pointer"
+                            required>
+                    </div>
+
+                </div>
+
+
+
+            </div>
+
+
+            <!-- Navigation Buttons -->
+            <div 
+                id="btn_container"
+                class="flex justify-center gap-4 absolute bottom-4 right-5">
+                <button
+                    id="prev_btn"
+                    class="hidden px-6 py-2 bg-purple-600 hover:bg-purple-500 active:scale-95 text-white font-semibold rounded-lg shadow-[0_0_15px_rgba(124,58,237,0.5)] transition-all duration-200 cursor-pointer">
+                    Prev
+                </button>
+                <button
+                    id="next_btn"
+                    class="px-6 py-2 bg-purple-600 hover:bg-purple-500 active:scale-95 text-white font-semibold rounded-lg shadow-[0_0_15px_rgba(124,58,237,0.5)] transition-all duration-200 cursor-pointer">
+                    Next
+                </button>
+            </div>
+        </div>
+    
+    
+    </div>
+
+        <script>
+
+
+            // 1. DOM Elements Selection
+            const steps = [
+                document.getElementById('step_1'),
+                document.getElementById('step_2'),
+                document.getElementById('step_3')
+            ];
+
+            // Select buttons inside the container safely
+            const btnContainer = document.getElementById(`btn_container `)
+            const prevBtn      = document.getElementById(`prev_btn`)
+            const nextBtn      = document.getElementById(`next_btn`)
+
+            // 2. State Trackers (Step numbers are 1-indexed for logical simplicity)
+            let currentStep = 1;
+            const totalSteps = steps.length;
+
+            /**
+             * Updates the visibility of form sections and navigation buttons based on currentStep.
+             */
+            function updateFormUI() {
+                // Loop through steps to show the active one and hide others completely
+                steps.forEach((stepElement, index) => {
+                    const stepNum = index + 1;
+                    if (stepNum === currentStep) {
+                        stepElement.classList.remove('hidden');
+                        stepElement.classList.add('flex');
+                    } else {
+                        stepElement.classList.remove('flex');
+                        stepElement.classList.add('hidden');
+                    }
+                });
+
+                // Handle 'Prev' button visibility state
+                if (currentStep === 1) {
+                    prevBtn.classList.add('hidden');
+                } else {
+                    prevBtn.classList.remove('hidden');
+                }
+
+                // Handle 'Next' button text change contextually on the final step
+                if (currentStep === totalSteps) {
+                    nextBtn.textContent = 'Submit';
+                } else {
+                    nextBtn.textContent = 'Next';
+                }
+            }
+
+            // 3. Form Validation Guard
+            function validateCurrentStep() {
+                const activeStepContainer = steps[currentStep - 1];
+                // Find all required inputs, selects, or checked radios inside the current step container
+                const inputs = activeStepContainer.querySelectorAll('input[required], select[required]');
+
+                for (let input of inputs) {
+                    if (input.type === 'radio') {
+                        // Check if at least one radio button in the group is selected
+                        const radioGroup = activeStepContainer.querySelectorAll(`input[name="${input.name}"]:checked`);
+                        if (radioGroup.length === 0) {
+                            input.reportValidity();
+                            return false;
+                        }
+                    } else if (!input.checkValidity()) {
+                        input.reportValidity();
+                        return false;
+                    }
+                }
+                return true;
+            }
+
+            // 4. Event Listeners Initialization
+            nextBtn.addEventListener('click', (e) => {
+                // If it's the final step, prevent layout shifting and let the HTML form submission handle it
+                if (currentStep === totalSteps) {
+                    if (!validateCurrentStep()) return;
+                    console.log("Form payload ready for processing!");
+                    return;
+                }
+
+                // Validate active fields before advancing forward
+                if (validateCurrentStep()) {
+                    currentStep++;
+                    updateFormUI();
+                }
+            });
+
+            prevBtn.addEventListener('click', () => {
+                if (currentStep > 1) {
+                    currentStep--;
+                    updateFormUI();
+                }
+            });
+
+            // 5. Initial Execution on Document load
+            updateFormUI();
+
+
+        </script>
+
+</body>
+
+</html>
